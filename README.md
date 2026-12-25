@@ -2,25 +2,63 @@
 
 **دستیار فارسی‌ای که نشان می‌دهد چرا جواب داد.** · *A Persian assistant that shows why it answered.*
 
-نویسنده · Author: Alireza Pourhossein Yazdi · [راهنمای مشارکت · Contributing](CONTRIBUTING.md)
+نویسنده · Author: Alireza Pourhossein Yazdi · نسخه · Version: **v28.1** · [راهنمای مشارکت · Contributing](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="map-cinema.svg">
   <img alt="نقشه‌ی مغز: نیم‌کره‌ی چپ در سمت چپ، راست در سمت راست، قلب در پایین" src="map-minimal.svg">
 </picture>
 
-تم روشنِ گیت‌هاب نقشه‌ی مینیمال و تم تیره نقشه‌ی سینمایی را نشان می‌دهد. نسخه‌ی تعاملی: دکمه‌ی 🧠 در برنامه (`anatomy.html`).
+نسخه‌ی تعاملی: دکمه‌ی 🧠 در برنامه (`anatomy.html`). · *Interactive version: the 🧠 button.*
+
+**فهرست · Contents:** [دفاعیه](#دفاعیه--why-this-design) · [شروع سریع](#شروع-سریع--quick-start) · [وضعیت](#وضعیت-واقعی--honest-status) · [اندام‌ها](#اندامها--organs) · [توانایی‌ها](#تواناییها--capabilities) · [ایمنی و حریم](#ایمنی-و-حریم-خصوصی--safety-and-privacy) · [آزمون](#آزمون-و-ارزیابی--tests-and-evaluation) · [تاریخچه](#تاریخچهی-نسخهها--version-history)
 
 ## دفاعیه · Why this design
 - **دانشگاه باید بتواند جواب را بازرسی کند.** جواب فایل‌محور منبع و صفحه دارد و مسیر پاسخ دیده می‌شود.
-- **متن تو پیش خودت می‌ماند.** خواندن و خلاصه روی همین دستگاه است. «وب:» فقط با درخواست تو به اینترنت می‌رود.
+- **متن فایل تو پیش خودت می‌ماند.** خواندن و خلاصه روی همین دستگاه است.
 - **«نمی‌دانم» یک قابلیت است.** نبود منبع با حدس پر نمی‌شود.
 - **هر ماژول جای مشخص دارد** و آزمون خودکار بی‌جاماندن اسکریپت را رد می‌کند.
 
 *In short: inspectable answers, local reading, honest abstention, and a tested module map.*
 
+## شروع سریع · Quick start
+برنامه ایستا و بدون build است: همه‌ی فایل‌ها را در ریشه‌ی مخزن بگذارید و GitHub Pages را روشن کنید. پس از اولین بارگذاری آفلاین هم کار می‌کند (PWA).
+*Static, no build step. Upload the files to the repository root and enable GitHub Pages; installable and works offline after the first load.*
+
+```bash
+npm install && npm start                      # اجرای محلی · local server (optional)
+for f in test*.js; do node "$f"; done         # همه‌ی آزمون‌ها · all tests
+```
+
+| بنویس · Type | کار · Result |
+|---|---|
+| `خلاصه کن` | خلاصه‌ی فایل پیوست |
+| `منطق: …` | تبدیل به منطق و اثبات |
+| `تجزیه: …` · `دستور: …` · `توکن: …` | تحلیل زبان |
+| `وب: …` · `بخوان: نشانی` | جست‌وجو و خواندن صفحه |
+| `سؤال بساز` | مرور فعال از آخرین فایل |
+| `مشاوره: … یا …` | چارچوب تصمیم |
+| `تلفیق: …` | هم‌راستایی کتاب، منبع، حافظه و منطق |
+| `گزارش حافظه` | حجم هر لایه و منبع |
+| `نقشه مغز` | اندام‌ها و کار هر کدام |
+
+## وضعیت واقعی · Honest status
+`node status.js` فایل [`architecture.html`](architecture.html) را از روی کد و نتیجه‌ی آزمون‌ها می‌سازد. از ۱۵۶ ماژولِ معماری هدف:
+*The target architecture has 156 modules; status is generated, not hand-written.*
+
+| وضعیت · Status | تعداد · Count | معنا · Meaning |
+|---|---|---|
+| 🟢 پیاده‌شده · Implemented | ۴۳ | فایل هست و یک آزمون موفق آن را بارگذاری می‌کند |
+| 🟡 ناقص · Partial | ۶۸ | دامنه‌ی محدود یا بدون آزمون |
+| ⚪ پیشنهادی · Proposed | ۴۵ | ساخته نشده |
+
+«پیاده‌شده» به معنای کامل‌بودن قابلیت نیست. تطبیق نام ماژول با فایل داخل `status.js` دستی است. · *"Implemented" does not mean complete; the name-to-file mapping is a manual judgement.*
+
+**این پروژه ادعا نمی‌کند · Not claimed:** هوش در سطح انسان، گذراندن آزمون تورینگ، یا برابری با مدل‌های بزرگ در دانش عمومی و روانی متن. · *No human-level, Turing-test or large-model parity claims.*
+
 ## علم و استعاره · Science versus metaphor
 تصور «آدمِ چپ‌مغز یا راست‌مغز» پشتوانه ندارد (Nielsen et al., 2013, *PLOS ONE*). برخی کارکردها **تمایل** نیم‌کره‌ای دارند: نحو و واژه در بیشتر افراد چپ‌غالب‌اند، آهنگ گفتار و بافت اجتماعی سهم راست پررنگی دارند، و ریاضی و حافظه دوطرفه‌اند. «پا = کدنویسی» و «قلب = وب» صریحاً استعاره‌اند. این پروژه مغز را شبیه‌سازی نمی‌کند.
+*Lateralisation is stated only as a tendency; this software does not simulate a brain.*
 
 ## اندام‌ها · Organs
 | اندام | تمایل | کار | ماژول‌ها |
@@ -41,7 +79,25 @@
 | قلب و شریان‌ها | خارج از قشر | وب و دانسته‌ها | `web` `knowledge` `atlas-data` `chunks` `research` |
 | پوست | خارج از قشر | ظاهر و راه‌اندازی | `app` `chat-view` `chat-chips` `chat-settings` `pwa` `brain-map` |
 
-## خلاصه‌سازی · Summaries
+### مسیر یک پیام · Path of a message
+```
+پیام → بازتاب ایمنی → گفت‌وگوی طبیعی → گام‌ها (اولین جواب برنده) → لحن → پاسخ + مسیر
+```
+`app.js` فقط ماژول‌ها را وصل می‌کند. `chat-controller.js` پیام را از گام‌های `chat-steps.js` می‌گذراند و `cortex.js` هر گام را به یک اندام وصل می‌کند. در گام دستیارها، `brain.js` از هر دستیار رأی می‌گیرد و فقط رأی‌های قوی را اجرا می‌کند.
+
+## توانایی‌ها · Capabilities
+
+### زبان فارسی · Persian language
+نرمال‌سازی (`norm.js`)، توکن خوانا با نقش و ریشه (`fa-token.js`)، دستور و ویرایش (`grammar.js`)، پاک‌سازی متن PDF (`tokenizer.js`)، تجزیه‌ی نحوی (`fa-parse.js`)، واژه‌نامه و املا (`expert-lang.js`).
+
+### منطق و ریاضی · Logic and mathematics
+- `neurosym.js`: یک برچسب‌زن عصبی کوچک جمله را به واقعیت و قاعده تبدیل می‌کند و موتور نمادین با اثبات جواب می‌دهد. برچسب‌زن فقط با جمله‌ی ساختگی آموزش دیده؛ برای جمله‌ی آزاد، تجزیه‌ی نمایش‌داده‌شده را بررسی کنید. · *Trained on synthetic sentences only.*
+- `logic-*.js`، `fa-logic.js`، `reason.js`: گزاره‌ای و مرتبه‌اول، اثبات با حالت‌ها، معمای راستگو و دروغگو. اختلاف موتورها گزارش می‌شود و حدس زده نمی‌شود.
+- `mathx.js`: ریاضی گسسته و جبر خطی دقیق. `planner.js`: شمارش و احتمال با راستی‌آزمایی مستقل. `exam.js`: سؤال چهارگزینه‌ای با شواهد و امتناع.
+
+### فایل و کتاب · Files and books
+`book.js` و `reader.js`: چند کتاب با شماره، خلاصه، نکته، فهرست و پرسش و پاسخ با شماره‌ی صفحه. `semantic.js` + `bm25.js`: بازیابی BM25+ با غلط‌یابی و مترادف. `fusion.js`: تلفیق با RRF (هنوز ارزیابی کمّی نشده).
+
 | سطح | بنویس | حجم تقریبی |
 |---|---|---|
 | ۱ چکیده | خلاصه سطح 1 | ۴ جمله |
@@ -50,37 +106,63 @@
 | ۴ مفصل | خلاصه مفصل | ۵۰٪ |
 | ۵ کامل | خلاصه کامل | همه‌ی جمله‌های خوانا، بدون تکرار |
 
-دکمه‌های «➖ کوتاه‌تر» و «➕ مفصل‌تر» سطح را عوض می‌کنند. جمله‌ی «بنابراین/زیرا» جمله‌ی پیش از خود را هم می‌آورد و علت‌های صریح جدا فهرست می‌شوند. «خلاصه کتاب در ۷ بخش» هم کار می‌کند.
-**مرز کار:** بازنویسی قاعده‌ای است (حذف حشو و پرانتز، ادغام)، نه بازنویسی آزادِ یک مدل بزرگ. علت‌های ضمنی کشف نمی‌شوند.
+دکمه‌های «➖ کوتاه‌تر» و «➕ مفصل‌تر» سطح را عوض می‌کنند. علت‌های صریح («بنابراین/زیرا») همراه جمله‌ی قبل می‌آیند. **مرز کار:** بازنویسی قاعده‌ای است، نه بازنویسی آزادِ یک مدل بزرگ؛ علت‌های ضمنی کشف نمی‌شوند.
 
-## دستورهای تازه · New commands
-`سؤال بساز` (مرور فعال از آخرین فایل) · `مشاوره: … یا …` (چارچوب تصمیم) · `نقشه مغز`
+**OCR:** دکمه‌ی «👁 OCR» پیش‌فرض خاموش است. روشن که شود Tesseract از CDN دانلود می‌شود؛ تصویر از دستگاه خارج نمی‌شود. فرمول‌ها ممکن است خراب خوانده شوند؛ صفحه را تطبیق دهید.
+**پایش خطا:** `monitor.js` تکه‌ی لاتین کم‌اطمینان را از متن فارسیِ OCR برمی‌دارد و جمله‌ی نامفهوم و صفحه‌ی فهرست را وارد خلاصه نمی‌کند. حروف فارسیِ غلط‌خوانده اصلاح نمی‌شوند و دقت آن هنوز سنجیده نشده است.
+**پیوست:** تصویر، دوربین، فایل و صدا/ویدئو (فقط پخش، بدون تحلیل).
 
-**ایمنی:** واژه‌های آشکار خطر، پیش از هر موتور، شماره‌ی اورژانس نشان می‌دهند. تشخیص واژه‌ای است و کامل نیست؛ این برنامه درمانگر نیست.
+### حافظه و یادگیری · Memory and learning
+شش لایه (`memory-manager.js`): مکالمه، دانشی، رویدادی، معنایی، ترجیحات، ابزارها. این‌ها دسته‌بندی منطقی‌اند، نه شش انباره‌ی جدا. `session-memory.js` تا ۳۰۰ پیام را به‌صورت رویدادی و معنایی نگه می‌دارد. `learn.js` و `editor.js`: آموختن از متن و ویرایش آموخته‌ها. «آموزش با چت» حافظه است، نه تغییر وزن مدل.
 
-## OCR
-دکمه‌ی «👁 OCR» پیش‌فرض خاموش است. روشن که شود، Tesseract (یک مدل متن‌خوان بیرونی و متن‌باز) از CDN دانلود می‌شود و صفحه‌های بی‌متنِ کتاب‌ها دوباره خوانده می‌شوند. تصویر از دستگاه خارج نمی‌شود. خطای OCR ممکن است؛ صفحه را تطبیق دهید.
+### کدنویسی · Coding
+`coder*.js` و `canvas.js`: ساخت سایت و پروژه از قالب، رفع خطای کم‌خطر، پیش‌نمایش ایزوله. قالب‌محور است و کد دلخواه نمی‌نویسد. · *Template-based, not free-form code generation.*
 
-## پایش خطا · Error monitoring
-`monitor.js` سه کار می‌کند: تکه‌ی لاتین کوتاه و کم‌اطمینان را از متن فارسیِ OCR برمی‌دارد و تعداد را می‌گوید؛ جمله‌ی نامفهوم و صفحه‌ی فهرست را وارد خلاصه نمی‌کند.
-*Drops low-confidence Latin noise from Persian OCR (and reports it), and keeps garbled sentences and contents pages out of summaries.*
+### مدل زبانی · Language model
+`alireza-yazdi-mini`: ۴٫۳ میلیون پارامتر، ۴ لایه، از صفر روی پرسش‌وپاسخ اطلس و گفت‌وگو آموزش دیده و در مرورگر اجرا می‌شود (`llm-worker.js`). روی ۶۰ پرسش اطلس با عبارت‌بندیِ دیده‌نشده: ۵۸ از ۶۰ بدون منبع و ۶۰ از ۶۰ با منبع (شباهت نویسه‌ای بیش از ۰٫۸). خودِ حقایق در داده‌ی آموزش بوده‌اند؛ این استحکام عبارت را می‌سنجد، نه دانش عمومی. دانش اطلس: ۱۹۰ مدخل (`atlas-data.js`).
 
-**مرزها · Limits:** حروف فارسیِ غلط‌خوانده (مثل «موی» به‌جای «مؤثری») اصلاح نمی‌شود؛ متغیر کوتاه کم‌اطمینان ممکن است حذف شود؛ صفحه‌ی پر از جدولِ عددی ممکن است فهرست شمرده شود. دقت روی مجموعه‌ی برچسب‌خورده هنوز سنجیده نشده است.
+## ایمنی و حریم خصوصی · Safety and privacy
+**ایمنی:** `safety.js` پیش از هر موتور (و پیش از پیوست) اجرا می‌شود و برای نشانه‌های خطر شماره‌ی اورژانس نشان می‌دهد. تشخیص واژه‌ای است و کامل نیست؛ این برنامه درمانگر نیست. · *Keyword-based and incomplete; not a therapist.*
+
+**چه چیزی به اینترنت می‌رود · What leaves the device**
+
+| وقتی · When | به کجا · Where |
+|---|---|
+| `وب:` / `عمیق:` | ویکی‌پدیا و صفحه‌ی خواسته‌شده |
+| **سؤالی که جواب محلی ندارد (خودکار)** | همان جست‌وجوی «عمیق»؛ متن سؤال فرستاده می‌شود |
+| `بخوان:` وقتی خواندن مستقیم نشود | r.jina.ai، فقط با اجازه |
+| `ویکی:` | ویکی‌پدیای فارسی |
+| روشن‌کردن OCR | دانلود Tesseract از CDN |
+
+*Unanswered questions trigger a web search automatically, so the question text leaves the device.*
+
+**حالت پژوهشی (`research.js`):** مدل بزرگ با API، ترجمه‌ی MyMemory و امبدینگ HuggingFace خاموش‌اند؛ برای همین ترجمه‌ی کامل سند در این حالت کار نمی‌کند.
 
 ## سقف‌ها · Limits
 برآورد مهندسی برای گوشی است و زیر بار سنگین آزمایش نشده.
 
-| مورد | قبل | اکنون |
-|---|---|---|
-| حافظه‌ی کاری (پیام) | ۱۰۰ | ۳۰۰ |
-| پیوست در هر پیام | ۴ | ۱۰ |
-| اندازه‌ی PDF / فایل دیگر (مگابایت) | ۸۰ / ۲۰ | ۱۵۰ / ۴۰ |
-| مسئله‌ی حل‌شده در هر درخواست | ۲۰ | ۱۰۰ |
+| مورد | سقف |
+|---|---|
+| حافظه‌ی کاری (پیام) | ۳۰۰ |
+| پیوست در هر پیام | ۱۰ |
+| اندازه‌ی PDF / فایل دیگر (مگابایت) | ۱۵۰ / ۴۰ |
+| مسئله‌ی حل‌شده در هر درخواست | ۱۰۰ |
 
-## اجرا و آزمون · Run and test
-GitHub Pages، بدون build. آزمون‌ها: `for f in test*.js; do node "$f"; done` · تصویر نقشه: `node gen-map.js`
+## آزمون و ارزیابی · Tests and evaluation
+۳۱ فایل آزمون (`test*.js`)؛ در v28.1 همه موفق‌اند. · *31 test files, all passing at v28.1.*
+
+بازیابی (`node eval-retrieval.js`، ۴۱۴ پرسش، R@1): در املای متفاوت نرمال‌ساز و هم‌معنی پروژه ۹۵٫۹٪ و متن خام ۸۸٫۶٪. پرسش‌ها از خود متن ساخته شده‌اند، پس بازنویسی واقعی سنجیده نشده است. جزئیات و تصمیم‌ها: [`RESEARCH.md`](RESEARCH.md).
 
 ## تاریخچه‌ی نسخه‌ها · Version history
+
+### نسخه ۲۸٫۱ · v28.1
+| تغییر · Change | دلیل · Reason |
+|---|---|
+| بازتاب ایمنی گسترده‌تر (safety.js) · Wider safety reflex | از ۱۶ جمله‌ی خطرِ آزمایشی ۱۰ تا دیده نمی‌شد · 10 of 16 risk phrasings were missed |
+| ایمنی پیش از پیوست (chat-controller.js) · Safety before attachments | پیام همراه فایل از بازتاب ایمنی رد نمی‌شد · Messages with a file skipped the check |
+| نقشه‌ی وضعیت ماژول‌ها (status.js ← architecture.html) · Module status map | ادعای «ساخته شده» باید از کد و آزمون بیاید · Status must come from code and tests |
+| برچسب `undefined` و هم‌پوشانی نقشه‌ی مغز · Brain map label and overlap fix | قشر کمربندی برچسب نداشت و نام‌ها روی هم می‌افتادند · Missing label, colliding names |
+| بازنویسی README و CONTRIBUTING · Docs rewritten | ادعای «فقط با درخواست تو به اینترنت» با کد نمی‌خواند · The web-access claim did not match the code |
 
 ### نسخه ۲۸ · v28
 | تغییر · Change | دلیل · Reason |
@@ -168,7 +250,7 @@ The service-worker cache was v21.0; no change list was recorded.
 | v1–v4, v12–v15, v17, v19 | ثبت نشده · Not recorded |
 
 ## حجم فایل‌ها · File sizes
-نسخه‌ی ۲۷، بدون README.md: **165 فایل — 6.09 MB**
+نسخه‌ی ۲۸٫۱، بدون README.md: **۱۷۱ فایل — 6.67 MB**
 
 <details><summary>فهرست کامل · Full list</summary>
 
@@ -176,6 +258,8 @@ The service-worker cache was v21.0; no change list was recorded.
 |---|---|
 | `alireza-yazdi-mini.bin` | 4.15 MB |
 | `chunks.js` | 461.6 KB |
+| `architecture.html` | 334.8 KB |
+| `brain.jpg` | 236.8 KB |
 | `lex-fa-syn.json` | 179.9 KB |
 | `alireza-yazdi-atlas-train.jsonl` | 105.2 KB |
 | `atlas-data.js` | 104.9 KB |
@@ -184,7 +268,7 @@ The service-worker cache was v21.0; no change list was recorded.
 | `alireza-yazdi-mini.json` | 49.0 KB |
 | `icon-maskable-512.png` | 42.1 KB |
 | `fa-lex.js` | 30.6 KB |
-| `reader.js` | 29.5 KB |
+| `reader.js` | 29.8 KB |
 | `reason.js` | 23.0 KB |
 | `fa-logic.js` | 22.0 KB |
 | `coder-projects.js` | 20.8 KB |
@@ -199,8 +283,9 @@ The service-worker cache was v21.0; no change list was recorded.
 | `doc-translate.js` | 14.1 KB |
 | `apple-touch-icon.png` | 13.6 KB |
 | `test-v18.js` | 13.2 KB |
+| `status.js` | 12.9 KB |
 | `assistant.js` | 12.7 KB |
-| `index.html` | 12.4 KB |
+| `index.html` | 12.5 KB |
 | `chat-steps.js` | 12.2 KB |
 | `semantic.js` | 11.3 KB |
 | `skills.js` | 10.8 KB |
@@ -209,21 +294,21 @@ The service-worker cache was v21.0; no change list was recorded.
 | `logic-parse.js` | 10.3 KB |
 | `fusion.js` | 10.0 KB |
 | `session-memory.js` | 9.9 KB |
+| `attach.js` | 9.9 KB |
 | `engine.js` | 9.8 KB |
 | `model-manager.js` | 9.8 KB |
 | `mathx.js` | 9.7 KB |
 | `coder-fix.js` | 9.5 KB |
-| `attach.js` | 9.5 KB |
 | `translator.js` | 9.2 KB |
-| `evidence.js` | 8.9 KB |
+| `map-cinema.svg` | 9.0 KB |
 | `canvas.js` | 8.9 KB |
+| `map-minimal.svg` | 8.9 KB |
+| `evidence.js` | 8.9 KB |
+| `style.css` | 8.7 KB |
 | `exam.js` | 8.6 KB |
 | `expert-lang.js` | 8.6 KB |
-| `style.css` | 8.5 KB |
-| `map-cinema.svg` | 8.5 KB |
 | `scales.js` | 8.4 KB |
 | `lex-fa-en.json` | 8.4 KB |
-| `map-minimal.svg` | 8.4 KB |
 | `chat-files.js` | 8.1 KB |
 | `grammar.js` | 7.9 KB |
 | `agents.js` | 7.9 KB |
@@ -242,26 +327,26 @@ The service-worker cache was v21.0; no change list was recorded.
 | `logic-engine.js` | 5.9 KB |
 | `fa-token.js` | 5.7 KB |
 | `memory-manager.js` | 5.5 KB |
+| `CONTRIBUTING.md` | 5.3 KB |
 | `test-reader.js` | 5.1 KB |
 | `sources-ui.js` | 5.0 KB |
 | `natural.js` | 4.9 KB |
 | `chat-settings.js` | 4.9 KB |
 | `tone.js` | 4.9 KB |
 | `sources.js` | 4.9 KB |
+| `anatomy.js` | 4.7 KB |
 | `lang-en.json` | 4.6 KB |
 | `lex-fa-ant.json` | 4.5 KB |
-| `anatomy.js` | 4.4 KB |
 | `test-logic.js` | 4.4 KB |
+| `chat-controller.js` | 4.4 KB |
 | `test-coder.js` | 4.3 KB |
 | `logic-solve.js` | 4.3 KB |
-| `chat-controller.js` | 4.3 KB |
 | `conversation-manager.js` | 4.3 KB |
 | `test-reason.js` | 4.2 KB |
 | `chat-intents.js` | 4.0 KB |
 | `tokenizer.js` | 4.0 KB |
 | `norm.js` | 3.8 KB |
 | `test-brain.js` | 3.8 KB |
-| `CONTRIBUTING.md` | 3.7 KB |
 | `brain-map.js` | 3.7 KB |
 | `sw.js` | 3.7 KB |
 | `exam-sample-1.txt` | 3.4 KB |
@@ -274,6 +359,8 @@ The service-worker cache was v21.0; no change list was recorded.
 | `lang-fa.json` | 3.0 KB |
 | `math-notes.json` | 2.9 KB |
 | `wordmath.js` | 2.9 KB |
+| `test-cortex.js` | 2.7 KB |
+| `monitor.js` | 2.6 KB |
 | `test-token.js` | 2.5 KB |
 | `brain-intent.js` | 2.5 KB |
 | `test-web.js` | 2.4 KB |
@@ -283,13 +370,13 @@ The service-worker cache was v21.0; no change list was recorded.
 | `test-parser.js` | 2.3 KB |
 | `bm25.js` | 2.3 KB |
 | `cortex.js` | 2.3 KB |
-| `test-cortex.js` | 2.2 KB |
 | `bench.js` | 2.2 KB |
 | `test-fusion.js` | 2.1 KB |
 | `eval-retrieval.js` | 2.1 KB |
 | `task-planner.js` | 2.1 KB |
 | `idb-store.js` | 2.1 KB |
 | `logic-cond.js` | 2.1 KB |
+| `safety.js` | 2.1 KB |
 | `expert-core.js` | 2.1 KB |
 | `test-sources.js` | 2.0 KB |
 | `test-grammar.js` | 2.0 KB |
@@ -300,12 +387,12 @@ The service-worker cache was v21.0; no change list was recorded.
 | `file-intent.js` | 1.8 KB |
 | `logic-form.js` | 1.8 KB |
 | `memory-size.js` | 1.8 KB |
-| `test-hybrid.js` | 1.6 KB |
+| `test-safety.js` | 1.7 KB |
 | `exam-sample-2.txt` | 1.6 KB |
+| `test-hybrid.js` | 1.6 KB |
 | `test-book.js` | 1.6 KB |
 | `chat-book.js` | 1.6 KB |
 | `editor.js` | 1.6 KB |
-| `safety.js` | 1.5 KB |
 | `test-learn.js` | 1.5 KB |
 | `modes.js` | 1.4 KB |
 | `brain-setup.js` | 1.4 KB |
@@ -316,6 +403,7 @@ The service-worker cache was v21.0; no change list was recorded.
 | `quality.js` | 1.3 KB |
 | `ocr-switch.js` | 1.2 KB |
 | `memory-samples.js` | 1.2 KB |
+| `test-monitor.js` | 1.2 KB |
 | `eval-semantic.js` | 1.2 KB |
 | `test-router.js` | 1.1 KB |
 | `memory.js` | 1.1 KB |
@@ -341,77 +429,3 @@ The service-worker cache was v21.0; no change list was recorded.
 | `metadata.json` | 0.2 KB |
 
 </details>
-
-## جزئیات فنی · Technical notes
-Persian chat assistant by Alireza Pourhossein Yazdi. Flat, static, runs fully in the browser.
-
-- Neuro-symbolic logic (`neurosym.js`): a small neural word tagger turns Persian sentences into facts and rules; a forward-chaining engine (modus ponens / tollens, negation, contradiction, open world) answers with a proof. The tagger is trained on synthetic sentences only, separately from the language model; check the shown parse for free-form wording
-- Rule-based math and comparison logic, teachable memory, formula tools with acceptance tests
-- Knowledge extracted from THE AI ATLAS v3 (190 entries, `atlas-data.js`)
-- Template-based interactive story mode
-- In-browser inference for Yazdi LM (`llm-worker.js`, int8 + byte-level BPE)
-- Bundled model `alireza-yazdi-mini`: 4.3M params, 4 layers, trained from scratch on atlas Q&A + chat pairs.
-  On 60 sampled atlas questions in a phrasing held out of training: 58/60 without a source, 60/60 with the source in the prompt
-  (greedy decoding, match = character similarity > 0.8). The facts themselves were in the training set;
-  this measures robustness to phrasing, not general knowledge.
-
-Run: GitHub Pages, all files in the repo root (no build, no server). Installable PWA, works offline after the first load.
-After editing any app file, bump `VERSION` in `sw.js`.
-
-Tests (Node.js): `node test.js` for the core suite, all suites: `for f in test*.js; do node "$f"; done`
-
-## Hybrid layer (Dec 2026)
-- `hybrid.js`: Persian normalizer (آ/ا, می‌شود variants), BM25 + trigram retrieval with fuzzy membership, learnable weight vector (👍/👎), taught synonyms/antonyms, conversation-topic follow-ups, export of taught memory as training data.
-- `llm-worker.js`: memory-augmented decoding (mixture of model and retrieved-passage copy distribution).
-- Research notes, decisions and results: `RESEARCH.md`. Reproduce: `node eval-retrieval.js`, `node eval-decoding.js 40`, `node test-hybrid.js`.
-
-## Learning from text
-`learn.js` turns pasted text into concepts, scales, Q/A pairs or notes; `editor.js` adds add/edit/delete in settings. Test: `node test-learn.js`
-`reason.js`: and / or, proof by cases, truth-teller and liar puzzles. Test: `node test-reason.js`
-`mathx.js`: exact discrete math and linear algebra. `sources.js` / `sources-ui.js`: user sources (text, PDF, JSON) answered by quotation; `math-notes.json` is a starter note. Test: `node test-sources.js`
-Parser: `fa-lex.js` (normalize, verbs), `fa-parse.js` (roles), `fa-logic.js` (first-order logic and proof). Chat: `تجزیه: …`, `منطق: …`. Rule-based. Test: `node test-parser.js`
-
-## Attachments
-`attach.js`: images, camera, files and video/audio. External vision models are disabled in research mode; OCR has its own switch (v27). Video/audio are played, not analysed.
-
-## Book reading (scanned PDF)
-`book.js`: attach a PDF in chat. Text pages are kept in IndexedDB; scanned pages are read only when the OCR switch is on; answers quote the page and show its image. Reading is resumable. OCR garbles formulas, so check the page image. Do not commit copyrighted books to the repo. Test: `node test-book.js`
-
-## Exam questions
-`exam.js`: paste 4-option questions (optional line `پاسخ: n`) for answers with evidence, abstention and a konkur score. Test: `node test-exam.js`
-
-## Manager model and lab
-`router.js`: tiny on-device classifier that maps free phrasing to math tools. `lab.js`: `ویکی: موضوع` adds Persian Wikipedia intros (CC BY-SA) to sources; `ساخت داده 2` downloads a math JSONL. Test: `node test-router.js`
-
-## Semantic retrieval (v5)
-`semantic.js`: noise cleaning, short overlapping passages, BM25+ with typo and synonym expansion, definition/example intent, proximity, de-duplication, sentence extraction. Used by `sources.js` and `book.js`. Test: `node test-semantic.js`
-
-## Assistant (v6)
-`assistant.js` routes exact math, logic commands, and arguments. Arguments are solved by `logic-*.js`, `reason.js` and `fa-logic.js`; disagreeing verdicts are reported, not guessed. Tests: `node test-logic.js`, `node test-assistant.js`
-
-## v7
-`fa-token.js`: readable Persian tokens (role, stem, tense, negation), colloquial spelling; used by `logic-lex.js`. Chat: `توکن: …`. Test: `node test-token.js`
-
-## Web assistant (v8)
-`web.js`: `وب: …` searches Wikipedia, `بخوان: URL` reads a page (direct, else r.jina.ai after consent), `استنتاج: …` proves yes/no from page sentences the parser fully understands. Page text is data only. Test: `node test-web.js`
-
-## Grammar and tokenizer assistants (v9)
-`grammar.js` (`دستور:` `ویرایش:`), `tokenizer.js` (`توکن:` `پاکسازی:`, PDF cleanup used by retrieval). Test: `node test-grammar.js`
-
-## Coding assistant and canvas (v10)
-`coder.js` + `coder-site.js` (site generator) + `coder-lib.js` (algorithms), `canvas.js` (sandboxed preview, edit, copy, download). Fixes `وب:` load-order crash. Test: `node test-coder.js`
-
-## v11
-`coder-projects.js` (WebGL, Vite, Angular, Python, CSS, JS, WebAssembly), `coder-fix.js` (safe syntax fixes), canvas with per-file typing, error capture, zip. Test: `node test-coder.js`
-
-## Assistant tree
-`agents.js`: nested assistants with synonyms, negation and live tests. Chat: `دستیارها`, `مسیر: …`, `آزمایش دستیارها`. Test: `node test-agents.js`
-
-## Chat layer
-`app.js` only wires modules. `chat-controller.js` runs one message through the ordered steps in `chat-steps.js` (first non-null answer wins). `chat-intents.js` handles greetings; `chat-view.js` draws messages; `chat-book.js`, `chat-files.js`, `chat-chips.js`, `chat-settings.js` cover the rest. To add a capability, write a step returning `{ reply, finish: 'agent' }` or `null` and place it in the list at the end of `chat-steps.js`. Test: `node test-chat.js`
-
-## Brain and experts
-`brain-intent.js` turns a message into language + flags. `brain.js` asks every expert for a bid, runs only the strong ones (and their sub-experts) and keeps the best answer. Experts: `expert-core.js` (help, math, logic), `expert-lang.js` (dictionary, spelling, grammar rules, English checker). Register new ones in `brain-setup.js`. Knowledge packs (`lex-fa-en.json`, `lang-fa.json`, `lang-en.json`) load only when needed; keep each under 200 KB. Anything no expert claims goes to the previous chain in `chat-steps.js`. Test: `node test-brain.js`
-
-## نقشه‌ی وضعیت
-`node status.js` فایل `architecture.html` را از روی کد و نتیجه‌ی آزمون‌ها می‌سازد (سبز / زرد / ساخته‌نشده). دستی ویرایشش نکن.

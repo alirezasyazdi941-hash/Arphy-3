@@ -30,5 +30,10 @@ const R = require('./reader.js'), T = require('./router.js'), A = require('./ana
   st.save({ name: 'a.txt', text: 'سلام' });
   assert.equal(st.load().name, 'a.txt');
   st.clear(); assert.equal(st.load(), null);
+  // نقشه: هر اندام برچسب دارد و دایره‌های خط میانی روی برچسب هم نمی‌افتند
+  const M = require('./brain-map.js');
+  for (const o of A.ORGANS) assert(M.SHORT[o.id], 'بدون برچسب: ' + o.id);
+  const ys = A.ORGANS.filter(o => o.x === 500).map(o => o.y).sort((a, b) => a - b);
+  ys.slice(1).forEach((y, i) => assert(y - ys[i] >= 100, 'هم‌پوشانی: ' + y));
   console.log('cortex: OK');
 })().catch(e => { console.error(e); process.exit(1); });
